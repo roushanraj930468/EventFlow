@@ -1,0 +1,181 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// 1. ORGANIZATION
+// ==========================================
+
+model Organization {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  logo         String?
+  description  String?
+
+  events       Event[]
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// ==========================================
+// 2. EVENT
+// ==========================================
+
+model Event {
+  id             String   @id @default(uuid())
+  organizationId String
+
+  title          String
+  description    String?
+  category       String?
+  slug           String   @unique
+
+  eventDate      DateTime
+  startTime      String?
+  endTime        String?
+
+  venue          String?
+  location       String?
+  isOnline       Boolean  @default(false)
+
+  banner         String?
+  logo           String?
+
+  status         String   @default("DRAFT")
+  isPublished    Boolean  @default(false)
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  page             EventPage?
+  formFields       FormField[]
+  ticketCategories TicketCategory[]
+  registrations    Registration[]
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([organizationId])
+  @@index([eventDate])
+}
+
+// ==========================================
+// 3. EVENT LANDING PAGE
+// ==========================================
+
+model EventPage {
+  id            String   @id @default(uuid())
+  eventId       String   @unique
+
+  headline      String?
+  subheadline   String?
+  aboutText     String?
+  bannerImage   String?
+  primaryColor  String   @default("#2563EB")
+  templateName  String   @default("default")
+
+  event         Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// ==========================================
+// 4. DYNAMIC REGISTRATION FORM FIELDS
+// ==========================================
+
+model FormField {
+  id             String   @id @default(uuid())
+  eventId        String
+
+  label          String
+  fieldType      String
+  isRequired     Boolean  @default(false)
+  options        Json?
+  sortOrder      Int      @default(0)
+
+  event          Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  answers        RegistrationAnswer[]
+
+  createdAt      DateTime @default(now())
+
+  @@index([eventId])
+}
+
+// ==========================================
+// 5. TICKET CATEGORIES
+// ==========================================
+
+model TicketCategory {
+  id             String   @id @default(uuid())
+  eventId        String
+
+  name           String
+  description    String?
+  price          Decimal  @db.Decimal(10, 2)
+  capacity       Int
+  soldCount      Int      @default(0)
+
+  event          Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  registrations  Registration[]
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([eventId])
+}
+
+// ==========================================
+// 6. PARTICIPANT REGISTRATIONS
+// ==========================================
+
+model Registration {
+  id               String   @id @default(uuid())
+  eventId          String
+  ticketCategoryId String?
+
+  fullName         String
+  email            String
+  phone            String?
+  status           String   @default("CONFIRMED")
+
+  event            Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  ticketCategory   TicketCategory? @relation(fields: [ticketCategoryId], references: [id], onDelete: SetNull)
+  answers          RegistrationAnswer[]
+
+  createdAt        DateTime @default(now())
+
+  @@index([eventId])
+  @@index([email])
+  @@index([ticketCategoryId])
+}
+
+// ==========================================
+// 7. REGISTRATION ANSWERS
+// ==========================================
+
+model RegistrationAnswer {
+  id             String   @id @default(uuid())
+  registrationId String
+  formFieldId    String?
+
+  fieldLabel     String
+  value          String
+
+  registration   Registration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  formField      FormField?   @relation(fields: [formFieldId], references: [id], onDelete: SetNull)
+
+  createdAt      DateTime @default(now())
+
+  @@index([registrationId])
+  @@index([formFieldId])
+}
