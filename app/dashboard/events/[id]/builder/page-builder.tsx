@@ -18,12 +18,13 @@ import {
 } from "lucide-react";
 
 import type { EventPageInput } from "@/lib/validations/event-page";
+import { MAX_BANNER_IMAGE_BYTES } from "@/lib/validations/event-page";
 import Image from "next/image";
 
 type EventData = {
   id: string;
   title: string;
-  slug: string; 
+  slug: string;
   description: string | null;
   category: string | null;
   eventDate: string;
@@ -96,6 +97,7 @@ export default function PageBuilder({
   const [form, setForm] = useState<EventPageInput>(defaultPage);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [readingBanner, setReadingBanner] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -167,6 +169,36 @@ export default function PageBuilder({
     }));
 
     setSuccess("");
+  };
+
+  const readBanner = (file: File) => {
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      setError("Choose a PNG, JPG, or WebP image.");
+      return;
+    }
+
+    if (file.size > MAX_BANNER_IMAGE_BYTES) {
+      setError("Image size must be 5MB or less.");
+      return;
+    }
+
+    setReadingBanner(true);
+    setError("");
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result !== "string") {
+        setError("Unable to read the selected image.");
+      } else {
+        updateField("bannerImage", reader.result);
+      }
+      setReadingBanner(false);
+    };
+    reader.onerror = () => {
+      setError("Unable to read the selected image.");
+      setReadingBanner(false);
+    };
+    reader.readAsDataURL(file);
   };
 
   const savePage = async () => {
@@ -282,11 +314,10 @@ export default function PageBuilder({
 
           <div className="flex shrink-0 items-center gap-2">
             <span
-              className={`hidden rounded-full px-3 py-1.5 text-[10px] font-bold sm:inline-flex ${
-                event.isPublished
-                  ? "bg-[#DAF7EC] text-[#18734F]"
-                  : "bg-[#FFF2D5] text-[#946200]"
-              }`}
+              className={`hidden rounded-full px-3 py-1.5 text-[10px] font-bold sm:inline-flex ${event.isPublished
+                ? "bg-[#DAF7EC] text-[#18734F]"
+                : "bg-[#FFF2D5] text-[#946200]"
+                }`}
             >
               {event.isPublished ? "Published" : "Draft"}
             </span>
@@ -305,7 +336,7 @@ export default function PageBuilder({
             <button
               type="button"
               onClick={() => void savePage()}
-              disabled={saving}
+              disabled={saving || readingBanner}
               className="inline-flex items-center gap-2 rounded-full bg-[#FF5A36] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#e94a28] disabled:opacity-60 sm:px-5 sm:text-sm"
             >
               {saving ? (
@@ -313,7 +344,11 @@ export default function PageBuilder({
               ) : (
                 <Save size={16} />
               )}
-              {saving ? "Saving..." : "Save changes"}
+              {saving
+                ? "Saving..."
+                : readingBanner
+                  ? "Reading image..."
+                  : "Save changes"}
             </button>
           </div>
         </div>
@@ -403,6 +438,7 @@ export default function PageBuilder({
           </section>
 
           {/* Banner Settings */}
+
           <section className="rounded-2xl border border-black/5 bg-white p-4 sm:p-5">
             <div className="mb-4 flex items-center gap-3">
               <div className="rounded-xl bg-[#FFE2D9] p-2.5">
@@ -411,38 +447,41 @@ export default function PageBuilder({
               <div>
                 <h2 className="text-sm font-bold">Banner image</h2>
                 <p className="text-[11px] text-gray-500">
-                  Add an image URL for your event banner.
+                  Upload an image for your event banner.
                 </p>
               </div>
             </div>
 
             <input
-              type="url"
-              value={form.bannerImage}
-              onChange={(e) =>
-                updateField("bannerImage", e.target.value)
-              }
-              placeholder="https://example.com/event-banner.jpg"
-              className="w-full rounded-xl border border-black/10 px-3.5 py-3 text-sm outline-none focus:border-[#FF5A36]"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              onChange={(e) => {
+                const input = e.currentTarget;
+                const file = e.target.files?.[0];
+                input.value = "";
+                if (file) readBanner(file);
+              }}
+              className="w-full rounded-xl border border-black/10 px-3.5 py-3 text-sm"
             />
 
             <p className="mt-2 text-[10px] leading-relaxed text-gray-400">
-              Use a publicly accessible HTTP or HTTPS image URL.
+              PNG, JPG or WebP. Maximum file size: 5MB. Save changes to publish the upload.
             </p>
 
             {form.bannerImage && (
-              <div className="mt-3 overflow-hidden rounded-xl border border-black/5">
+              <div className="relative mt-3 h-36 w-full overflow-hidden rounded-xl border border-black/5">
                 <Image
                   src={form.bannerImage}
                   alt="Event banner preview"
-                  className="h-36 w-full object-cover"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
+                  fill
+                  unoptimized
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                 />
               </div>
             )}
           </section>
+
 
           {/* Design Settings */}
           <section className="rounded-2xl border border-black/5 bg-white p-4 sm:p-5">
@@ -469,11 +508,10 @@ export default function PageBuilder({
                   type="button"
                   onClick={() => updateField("primaryColor", color)}
                   aria-label={`Select color ${color}`}
-                  className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition ${
-                    form.primaryColor === color
-                      ? "border-[#171717] scale-110"
-                      : "border-transparent"
-                  }`}
+                  className={`flex h-9 w-9 items-center justify-center rounded-full border-2 transition ${form.primaryColor === color
+                    ? "border-[#171717] scale-110"
+                    : "border-transparent"
+                    }`}
                   style={{ backgroundColor: color }}
                 >
                   {form.primaryColor === color && (
@@ -510,11 +548,10 @@ export default function PageBuilder({
                   onClick={() =>
                     updateField("templateName", template.value)
                   }
-                  className={`rounded-xl border p-3 text-left transition ${
-                    form.templateName === template.value
-                      ? "border-[#FF5A36] bg-[#FFF1EC]"
-                      : "border-black/10 hover:bg-gray-50"
-                  }`}
+                  className={`rounded-xl border p-3 text-left transition ${form.templateName === template.value
+                    ? "border-[#FF5A36] bg-[#FFF1EC]"
+                    : "border-black/10 hover:bg-gray-50"
+                    }`}
                 >
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-xs font-bold">
@@ -617,7 +654,10 @@ export default function PageBuilder({
                   <Image
                     src={form.bannerImage}
                     alt="Event banner"
+                    width={1200}
+                    height={600}
                     className="h-40 w-full object-cover sm:h-56"
+                    unoptimized
                   />
                 </div>
               ) : (

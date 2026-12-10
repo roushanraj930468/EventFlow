@@ -85,7 +85,7 @@ export default function CreateEventForm() {
                 return;
             }
 
-            router.push(`/dashboard/events/${result.event.id}`);
+            router.push(`/dashboard/events/${result.event.id}/builder`);
             router.refresh();
         } catch {
             setApiError(

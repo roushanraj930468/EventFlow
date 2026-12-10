@@ -285,8 +285,8 @@ export default async function DashboardPage() {
                       </span>
 
                       <Link
-                        href={`/dashboard/events/${event.id}`}
-                        aria-label={`View ${event.title}`}
+                        href={`/dashboard/events/${event.id}/builder`}
+                        aria-label={`Edit ${event.title} landing page`}
                         className="rounded-full p-2 text-gray-500 transition hover:bg-gray-100 hover:text-black"
                       >
                         <ChevronRight size={18} />

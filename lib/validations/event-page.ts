@@ -1,6 +1,11 @@
 
 import { z } from "zod";
 
+export const MAX_BANNER_IMAGE_BYTES = 5 * 1024 * 1024;
+const MAX_BANNER_IMAGE_DATA_URL_LENGTH =
+  Math.ceil(MAX_BANNER_IMAGE_BYTES / 3) * 4 +
+  "data:image/webp;base64,".length;
+
 export const eventPageSchema = z.object({
   headline: z
     .string()
@@ -26,13 +31,20 @@ export const eventPageSchema = z.object({
   bannerImage: z
     .string()
     .trim()
-    .max(2000, "Image URL is too long")
+    .max(
+      MAX_BANNER_IMAGE_DATA_URL_LENGTH,
+      "Banner image must be smaller than 5MB"
+    )
     .optional()
     .default("")
     .refine(
       (value) =>
-        value === "" || /^https?:\/\/\S+$/i.test(value),
-      "Please enter a valid HTTP or HTTPS image URL"
+        value === "" ||
+        (value.length <= 2000 && /^https?:\/\/\S+$/i.test(value)) ||
+        /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(
+          value
+        ),
+      "Please enter a valid image URL or upload a PNG, JPG, or WebP image"
     ),
 
   primaryColor: z
