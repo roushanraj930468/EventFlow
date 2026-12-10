@@ -73,7 +73,7 @@ export default async function PublicEventPage({ params }: Props) {
                         <span className="hidden text-xs text-gray-500 sm:block">
                             Organized by
                         </span>
-                        <span className="max-w-[150px] truncate text-sm font-bold">
+                        <span className="max-w-37.5 truncate text-sm font-bold">
                             {event.organization.name}
                         </span>
                         <Link
@@ -185,7 +185,7 @@ export default async function PublicEventPage({ params }: Props) {
                                         <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">
                                             Location
                                         </p>
-                                        <p className="mt-1 max-w-[180px] truncate text-sm font-bold">
+                                        <p className="mt-1 max-w-45 truncate text-sm font-bold">
                                             {event.isOnline
                                                 ? "Online event"
                                                 : event.location || event.venue || "To be announced"}
@@ -202,10 +202,10 @@ export default async function PublicEventPage({ params }: Props) {
                             className="group relative"
                             style={{ perspective: "1200px" }}
                         >
-                            <div className="absolute -bottom-4 -left-4 h-full w-full rounded-[2rem] border border-black/10 transition-transform duration-700 group-hover:translate-x-1 group-hover:translate-y-1" />
+                            <div className="absolute -bottom-4 -left-4 h-full w-full rounded-4xl border border-black/10 transition-transform duration-700 group-hover:translate-x-1 group-hover:translate-y-1" />
 
                             <div
-                                className="relative aspect-[4/4.2] overflow-hidden rounded-[2rem] bg-[#DAF7EC] shadow-xl transition-all duration-700 ease-out will-change-transform group-hover:[transform:rotateX(4deg)_rotateY(-6deg)_rotateZ(-1deg)_scale(1.02)]"
+                                className="relative aspect-[4/4.2] overflow-hidden rounded-4xl bg-[#DAF7EC] shadow-xl transition-all duration-700 ease-out will-change-transform group-hover:transform-[rotateX(4deg)_rotateY(-6deg)_rotateZ(-1deg)_scale(1.02)]"
                                 style={{ transformStyle: "preserve-3d" }}
                             >
                                 {event.page?.bannerImage ? (

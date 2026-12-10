@@ -455,11 +455,11 @@ export default function CreateEventForm() {
                             Your upcoming event
                         </p>
 
-                        <h3 className="break-words text-lg font-black leading-tight">
+                        <h3 className="wrap-break-word text-lg font-black leading-tight">
                             {values.title || "Your event name"}
                         </h3>
 
-                        <p className="mt-2 line-clamp-3 break-words text-xs leading-relaxed text-gray-600">
+                        <p className="mt-2 line-clamp-3 wrap-break-word text-xs leading-relaxed text-gray-600">
                             {values.description || "Your event description will appear here."}
                         </p>
                     </div>
@@ -495,7 +495,7 @@ export default function CreateEventForm() {
                                 <MapPin size={16} className="shrink-0 text-[#FF5A36]" />
                             )}
 
-                            <span className="break-words">
+                            <span className="wrap-break-word">
                                 {isOnline
                                     ? "Online event"
                                     : values.location || "Event location"}

@@ -4,12 +4,8 @@ import { redirect } from "next/navigation";
 import {
   ArrowUpRight,
   CalendarDays,
-  ChartNoAxesCombined,
   ChevronRight,
-  CircleHelp,
-  LayoutDashboard,
   Plus,
-  Settings,
   Ticket,
   Users,
 } from "lucide-react";
@@ -105,7 +101,7 @@ export default async function DashboardPage() {
       <main className="min-w-0 flex-1">
 
         {/* Top Header */}
-        <header className="flex min-h-[60px] items-center justify-between border-b border-black/10 bg-white/80 px-4 sm:px-6 lg:px-8">
+        <header className="flex min-h-15 items-center justify-between border-b border-black/10 bg-white/80 px-4 sm:px-6 lg:px-8">
           <div>
             <Link
               href="/"
@@ -138,7 +134,7 @@ export default async function DashboardPage() {
         </header>
 
         {/* Dashboard Content */}
-        <div className="mx-auto w-full max-w-[1400px] space-y-4 px-4 py-4 sm:px-6 lg:space-y-5 lg:px-8 lg:py-5">
+        <div className="mx-auto w-full max-w-350 space-y-4 px-4 py-4 sm:px-6 lg:space-y-5 lg:px-8 lg:py-5">
 
           {/* Welcome Banner */}
           <section className="relative overflow-hidden rounded-2xl bg-[#DAF7EC] p-4 sm:p-5 lg:p-6">
@@ -166,7 +162,7 @@ export default async function DashboardPage() {
               </Link>
             </div>
 
-            <div className="absolute -right-10 -top-16 h-44 w-44 rounded-full border-[26px] border-white/30" />
+            <div className="absolute -right-10 -top-16 h-44 w-44 rounded-full border-26 border-white/30" />
           </section>
 
           {/* Statistics */}

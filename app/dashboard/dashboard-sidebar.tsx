@@ -75,7 +75,7 @@ export default function DashboardSidebar() {
   }
 
   return (
-    <aside className="z-40 flex w-full shrink-0 flex-col border-b border-black/5 bg-white lg:sticky lg:top-0 lg:h-screen lg:w-[260px] lg:border-b-0 lg:border-r lg:border-black/5">
+    <aside className="z-40 flex w-full shrink-0 flex-col border-b border-black/5 bg-white lg:sticky lg:top-0 lg:h-screen lg:w-65 lg:border-b-0 lg:border-r lg:border-black/5">
 
       {/* Brand */}
       <div className="flex items-center justify-between px-5 py-4 lg:px-6 lg:pb-7 lg:pt-8">
@@ -125,7 +125,7 @@ export default function DashboardSidebar() {
               }`}
             >
               {active && (
-                <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#FF5A36]" />
+                <span className="absolute bottom-2 left-0 top-2 w-0.75 rounded-r-full bg-[#FF5A36]" />
               )}
 
               <Icon

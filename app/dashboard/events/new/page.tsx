@@ -24,7 +24,7 @@ export default async function CreateEventPage() {
   return (
     <main className="min-h-dvh bg-[#F7F6F0] text-[#171717]">
       <header className="sticky top-0 z-30 border-b border-black/10 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-350 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="text-2xl font-black tracking-tight">
             eventflow<span className="text-[#FF5A36]">.</span>
           </Link>
@@ -39,7 +39,7 @@ export default async function CreateEventPage() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+      <div className="mx-auto max-w-350 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
         <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-gray-500 sm:text-sm">
           <Link href="/dashboard" className="hover:text-[#FF5A36]">
             Dashboard

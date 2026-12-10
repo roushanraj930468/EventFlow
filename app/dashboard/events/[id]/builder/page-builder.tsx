@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 
 import type { EventPageInput } from "@/lib/validations/event-page";
+import Image from "next/image";
 
 type EventData = {
   id: string;
@@ -256,7 +257,7 @@ export default function PageBuilder({
     <main className="min-h-dvh bg-[#F7F6F0] text-[#171717]">
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-black/10 bg-white/95 backdrop-blur-xl">
-        <div className="mx-auto flex min-h-[64px] max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href={`/dashboard/events/${eventId}`}
@@ -431,7 +432,7 @@ export default function PageBuilder({
 
             {form.bannerImage && (
               <div className="mt-3 overflow-hidden rounded-xl border border-black/5">
-                <img
+                <Image
                   src={form.bannerImage}
                   alt="Event banner preview"
                   className="h-36 w-full object-cover"
@@ -566,7 +567,7 @@ export default function PageBuilder({
         </section>
 
         {/* Live Preview */}
-        <section className="min-w-0 lg:sticky lg:top-[84px]">
+        <section className="min-w-0 lg:sticky lg:top-21">
           <div className="mb-3 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-bold">Live preview</h2>
@@ -613,7 +614,7 @@ export default function PageBuilder({
             >
               {form.bannerImage ? (
                 <div className="mb-6 overflow-hidden rounded-xl">
-                  <img
+                  <Image
                     src={form.bannerImage}
                     alt="Event banner"
                     className="h-40 w-full object-cover sm:h-56"
@@ -634,11 +635,11 @@ export default function PageBuilder({
                 {event.category || "Upcoming event"}
               </span>
 
-              <h1 className="mt-4 max-w-xl break-words text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+              <h1 className="mt-4 max-w-xl wrap-break-word text-3xl font-black leading-tight tracking-tight sm:text-4xl">
                 {headline}
               </h1>
 
-              <p className="mt-3 max-w-lg break-words text-sm leading-relaxed opacity-70">
+              <p className="mt-3 max-w-lg wrap-break-word text-sm leading-relaxed opacity-70">
                 {subheadline}
               </p>
 
@@ -697,7 +698,7 @@ export default function PageBuilder({
                 What to expect
               </h2>
 
-              <p className="whitespace-pre-wrap break-words text-sm leading-7 text-gray-600">
+              <p className="whitespace-pre-wrap wrap-break-words text-sm leading-7 text-gray-600">
                 {form.aboutText ||
                   "Your event information will appear here. Tell your visitors about the experience, activities and benefits of attending."}
               </p>
