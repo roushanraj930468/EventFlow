@@ -176,7 +176,7 @@ export default function LoginPage() {
         {/* Mobile Background Decoration */}
         <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#E8FF78]/60 blur-3xl lg:hidden" />
 
-        <div className="relative z-10 w-full max-w-[440px]">
+        <div className="relative z-10 w-full max-w-110">
 
           {/* Mobile Logo */}
           <Link
@@ -193,7 +193,7 @@ export default function LoginPage() {
           </Link>
 
           {/* Login Card */}
-          <div className="rounded-[24px] border border-black/5 bg-white p-5 shadow-[0_20px_70px_rgba(23,23,23,0.07)] sm:rounded-[28px] sm:p-8 lg:p-9">
+          <div className="rounded-3xl border border-black/5 bg-white p-5 shadow-[0_20px_70px_rgba(23,23,23,0.07)] sm:rounded-[28px] sm:p-8 lg:p-9">
 
             {/* Heading */}
             <div className="mb-7 text-center">
