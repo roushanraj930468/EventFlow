@@ -292,7 +292,7 @@ export default function PageBuilder({
         <div className="mx-auto flex min-h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <Link
-              href={`/dashboard/events/${eventId}`}
+              href="/dashboard/events"
               className="rounded-full p-2 text-gray-500 hover:bg-gray-100"
               aria-label="Back to event"
             >
@@ -469,14 +469,14 @@ export default function PageBuilder({
             </p>
 
             {form.bannerImage && (
-              <div className="relative mt-3 h-36 w-full overflow-hidden rounded-xl border border-black/5">
+              <div className="mt-3 w-full overflow-hidden rounded-xl border border-black/5 bg-black/5">
                 <Image
                   src={form.bannerImage}
                   alt="Event banner preview"
-                  fill
+                  width={1200}
+                  height={800}
                   unoptimized
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="block h-auto w-full"
                 />
               </div>
             )}
@@ -650,13 +650,13 @@ export default function PageBuilder({
               }}
             >
               {form.bannerImage ? (
-                <div className="mb-6 overflow-hidden rounded-xl">
+                <div className="mb-6 overflow-hidden rounded-xl bg-black/5">
                   <Image
                     src={form.bannerImage}
                     alt="Event banner"
                     width={1200}
-                    height={600}
-                    className="h-40 w-full object-cover sm:h-56"
+                    height={800}
+                    className="block h-auto w-full"
                     unoptimized
                   />
                 </div>

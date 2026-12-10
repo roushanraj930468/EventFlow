@@ -24,12 +24,14 @@ type Props = {
   slug: string;
   fields: FormField[];
   tickets: Ticket[];
+  onSuccess?: () => void;
 };
 
 export default function RegistrationForm({
   slug,
   fields,
   tickets,
+  onSuccess,
 }: Props) {
   const router = useRouter();
 
@@ -88,7 +90,11 @@ export default function RegistrationForm({
         throw new Error(result.error || "Registration failed.");
       }
 
-      router.push(`/events/${slug}/register/success`);
+      if (onSuccess) {
+        onSuccess();
+      } else {
+        router.push(`/events/${slug}/register/success`);
+      }
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong."

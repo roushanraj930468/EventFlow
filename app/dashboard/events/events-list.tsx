@@ -538,7 +538,7 @@ export default function EventsList() {
 
                                                         {/* View Event */}
                                                         <Link
-                                                            href={`/dashboard/events/${event.id}`}
+                                                            href={`/dashboard/events/${event.id}/builder`}
                                                             aria-label={`View ${event.title}`}
                                                             className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-black"
                                                         >

@@ -27,6 +27,9 @@ export async function getCurrentOrganization() {
         id: true,
         name: true,
         email: true,
+        phone: true,
+        description: true,
+        logo: true,
       },
     });
 
