@@ -5,11 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
-  Check,
-  Clock3,
   MapPin,
-  Menu,
-  Plus,
   Sparkles,
   Ticket,
   Users,
@@ -112,7 +108,7 @@ export default function Home() {
       </header>
 
       {/* HERO */}
-      <section className="relative mx-auto max-w-[1440px] px-5 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
+      <section className="relative mx-auto max-w-360 px-5 pb-20 pt-16 md:px-10 md:pb-28 md:pt-24">
 
         <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
 
@@ -171,7 +167,7 @@ export default function Home() {
           </div>
 
           {/* CREATIVE EVENT VISUAL */}
-          <div className="relative mx-auto w-full max-w-[560px] py-8">
+          <div className="relative mx-auto w-full max-w-140 py-8">
 
             <div className="absolute right-0 top-0 h-48 w-48 rounded-full bg-[#E8FF78] blur-[70px]" />
 
@@ -255,7 +251,7 @@ export default function Home() {
       </div>
 
       {/* FEATURES */}
-      <section id="features" className="mx-auto max-w-[1440px] px-5 py-24 md:px-10 md:py-32">
+      <section id="features" className="mx-auto max-w-360 px-5 py-24 md:px-10 md:py-32">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-black tracking-[0.2em] text-[#FF5A36]">
@@ -277,7 +273,7 @@ export default function Home() {
           {features.map((feature) => (
             <div
               key={feature.number}
-              className="group rounded-[24px] border border-black/10 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-[#FF5A36]/40 hover:shadow-xl hover:shadow-black/5"
+              className="group rounded-3xl border border-black/10 bg-white p-7 transition duration-300 hover:-translate-y-2 hover:border-[#FF5A36]/40 hover:shadow-xl hover:shadow-black/5"
             >
               <div className="flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7F6F0] transition group-hover:bg-[#E8FF78]">
@@ -306,7 +302,7 @@ export default function Home() {
 
       {/* EVENT DISCOVERY */}
       <section id="events" className="bg-[#E8FF78] px-5 py-24 md:px-10">
-        <div className="mx-auto max-w-[1440px]">
+        <div className="mx-auto max-w-360">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-black tracking-[0.2em]">
@@ -361,7 +357,7 @@ export default function Home() {
 
       {/* HOW IT WORKS */}
       <section id="how-it-works" className="px-5 py-24 md:px-10 md:py-32">
-        <div className="mx-auto grid max-w-[1440px] gap-14 lg:grid-cols-2">
+        <div className="mx-auto grid max-w-360 gap-14 lg:grid-cols-2">
           <div>
             <p className="text-xs font-black tracking-[0.2em] text-[#FF5A36]">
               SIMPLE. NOT COMPLICATED.
@@ -404,7 +400,7 @@ export default function Home() {
 
       {/* FINAL CTA */}
       <section className="px-5 pb-20 md:px-10">
-        <div className="mx-auto max-w-[1440px] rounded-[30px] bg-[#171717] px-7 py-20 text-center text-white md:px-16">
+        <div className="mx-auto max-w-360 rounded-[30px] bg-[#171717] px-7 py-20 text-center text-white md:px-16">
           <p className="text-xs font-black tracking-[0.2em] text-[#E8FF78]">
             YOUR NEXT CHAPTER STARTS HERE
           </p>
@@ -426,7 +422,7 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer className="border-t border-black/10 px-5 py-8 md:px-10">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-5 sm:flex-row">
+        <div className="mx-auto flex max-w-360 flex-col items-center justify-between gap-5 sm:flex-row">
           <Link href="/" className="text-xl font-black tracking-tight">
             eventflow<span className="text-[#FF5A36]">.</span>
           </Link>
