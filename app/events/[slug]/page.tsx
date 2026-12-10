@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 
 import { prisma } from "@/lib/prisma";
+import Image from "next/image";
 
 type Props = {
     params: Promise<{ slug: string }>;
@@ -208,11 +209,16 @@ export default async function PublicEventPage({ params }: Props) {
                                 style={{ transformStyle: "preserve-3d" }}
                             >
                                 {event.page?.bannerImage ? (
-                                    <img
-                                        src={event.page.bannerImage}
-                                        alt={event.title}
-                                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                    />
+                                    <div className="relative h-full w-full">
+                                        <Image
+                                            src={event.page.bannerImage}
+                                            alt={event.title}
+                                            fill
+                                            unoptimized
+                                            sizes="(max-width: 768px) 100vw, 50vw"
+                                            className="object-cover"
+                                        />
+                                    </div>
                                 ) : (
                                     <div
                                         className="flex h-full flex-col justify-between p-8 sm:p-10"
@@ -395,8 +401,8 @@ export default async function PublicEventPage({ params }: Props) {
                                     href={`/events/${event.slug}/register`}
                                     aria-disabled={allSoldOut}
                                     className={`mt-6 flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 ${allSoldOut
-                                            ? "pointer-events-none opacity-50"
-                                            : "hover:opacity-90"
+                                        ? "pointer-events-none opacity-50"
+                                        : "hover:opacity-90"
                                         }`}
                                     style={{ backgroundColor: primaryColor }}
                                 >

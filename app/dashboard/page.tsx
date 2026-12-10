@@ -99,75 +99,7 @@ export default async function DashboardPage() {
   return (
     <div className="min-h-dvh bg-[#F7F6F0] text-[#171717] lg:flex">
 
-      {/* Sidebar */}
-      <aside className="hidden w-[220px] shrink-0 flex-col border-r border-black/10 bg-white px-5 py-5 lg:flex">
-        <Link
-          href="/"
-          className="mb-8 text-[26px] font-black tracking-tight"
-        >
-          eventflow<span className="text-[#FF5A36]">.</span>
-        </Link>
 
-        <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
-          Workspace
-        </p>
-
-        <nav className="space-y-1">
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-3 rounded-xl bg-[#DAF7EC] px-3 py-2.5 text-sm font-semibold"
-          >
-            <LayoutDashboard size={18} />
-            Dashboard
-          </Link>
-
-          <Link
-            href="/dashboard/events"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-100"
-          >
-            <CalendarDays size={18} />
-            My Events
-          </Link>
-
-          <Link
-            href="/dashboard/registrations"
-            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-600 transition hover:bg-[#DAF7EC] hover:text-black"
-          >
-            <Users size={18} />
-            Registrations
-          </Link>
-
-          <Link
-            href="/dashboard/analytics"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-100"
-          >
-            <ChartNoAxesCombined size={18} />
-            Analytics
-          </Link>
-        </nav>
-
-        <div className="mt-auto space-y-1 pt-8">
-          <Link
-            href="/dashboard/settings"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-gray-600 transition hover:bg-gray-100"
-          >
-            <Settings size={18} />
-            Settings
-          </Link>
-
-          <Link
-            href="/"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-gray-600 transition hover:bg-gray-100"
-          >
-            <CircleHelp size={18} />
-            Help & Support
-          </Link>
-
-          <div className="mt-3 border-t border-black/10 pt-3">
-            <LogoutButton />
-          </div>
-        </div>
-      </aside>
 
       {/* Main Content */}
       <main className="min-w-0 flex-1">
@@ -349,8 +281,8 @@ export default async function DashboardPage() {
 
                       <span
                         className={`rounded-full px-3 py-1.5 text-[11px] font-bold ${event.isPublished
-                            ? "bg-[#DAF7EC] text-[#18734F]"
-                            : "bg-[#FFF2D5] text-[#946200]"
+                          ? "bg-[#DAF7EC] text-[#18734F]"
+                          : "bg-[#FFF2D5] text-[#946200]"
                           }`}
                       >
                         {event.isPublished ? "Published" : "Draft"}

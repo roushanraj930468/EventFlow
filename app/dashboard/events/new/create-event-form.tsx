@@ -7,6 +7,7 @@ import Link from "next/link";
 import {
     Controller,
     useForm,
+    useWatch,
 } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -41,7 +42,6 @@ export default function CreateEventForm() {
         register,
         handleSubmit,
         control,
-        watch,
         formState: { errors },
     } = useForm<CreateEventInput>({
         resolver: zodResolver(createEventSchema),
@@ -57,8 +57,9 @@ export default function CreateEventForm() {
             isOnline: false,
         },
     });
-
-    const values = watch();
+    const values = useWatch({
+        control,
+    });
 
     const isOnline = values.isOnline;
 
@@ -303,8 +304,8 @@ export default function CreateEventForm() {
                                     type="button"
                                     onClick={() => field.onChange(false)}
                                     className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-semibold transition ${!field.value
-                                            ? "border-[#FF5A36] bg-[#FFF1EC] text-[#171717]"
-                                            : "border-black/10 bg-white text-gray-500 hover:bg-gray-50"
+                                        ? "border-[#FF5A36] bg-[#FFF1EC] text-[#171717]"
+                                        : "border-black/10 bg-white text-gray-500 hover:bg-gray-50"
                                         }`}
                                 >
                                     <MapPin size={17} />
@@ -316,8 +317,8 @@ export default function CreateEventForm() {
                                     type="button"
                                     onClick={() => field.onChange(true)}
                                     className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-semibold transition ${field.value
-                                            ? "border-[#FF5A36] bg-[#FFF1EC] text-[#171717]"
-                                            : "border-black/10 bg-white text-gray-500 hover:bg-gray-50"
+                                        ? "border-[#FF5A36] bg-[#FFF1EC] text-[#171717]"
+                                        : "border-black/10 bg-white text-gray-500 hover:bg-gray-50"
                                         }`}
                                 >
                                     <Globe2 size={17} />
