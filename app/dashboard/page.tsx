@@ -21,7 +21,7 @@ import LogoutButton from "./logout-button";
 export const instant = false;
 
 export default async function DashboardPage() {
-  
+
   const organization = await getCurrentOrganization();
 
   if (!organization) {
@@ -131,7 +131,7 @@ export default async function DashboardPage() {
 
           <Link
             href="/dashboard/registrations"
-            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-gray-600 transition hover:bg-gray-100"
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-gray-600 transition hover:bg-[#DAF7EC] hover:text-black"
           >
             <Users size={18} />
             Registrations
@@ -348,11 +348,10 @@ export default async function DashboardPage() {
                       </div>
 
                       <span
-                        className={`rounded-full px-3 py-1.5 text-[11px] font-bold ${
-                          event.isPublished
+                        className={`rounded-full px-3 py-1.5 text-[11px] font-bold ${event.isPublished
                             ? "bg-[#DAF7EC] text-[#18734F]"
                             : "bg-[#FFF2D5] text-[#946200]"
-                        }`}
+                          }`}
                       >
                         {event.isPublished ? "Published" : "Draft"}
                       </span>
