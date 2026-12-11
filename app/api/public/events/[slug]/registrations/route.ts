@@ -64,8 +64,8 @@ export async function POST(
 
     const selectedTicket = data.ticketCategoryId
       ? event.ticketCategories.find(
-          (ticket) => ticket.id === data.ticketCategoryId
-        )
+        (ticket) => ticket.id === data.ticketCategoryId
+      )
       : null;
 
     if (data.ticketCategoryId && !selectedTicket) {
@@ -177,6 +177,7 @@ export async function POST(
         }
       }
 
+
       return tx.registration.create({
         data: {
           eventId: event.id,
@@ -184,10 +185,12 @@ export async function POST(
           fullName: data.fullName,
           email: data.email.toLowerCase(),
           phone: data.phone || null,
+
           status:
             selectedTicket && Number(selectedTicket.price) > 0
               ? "PENDING_PAYMENT"
               : "CONFIRMED",
+
           answers: {
             create: data.answers.map((answer) => ({
               formFieldId: answer.formFieldId,
@@ -195,15 +198,39 @@ export async function POST(
               value: answer.value,
             })),
           },
+
+          // Create a payment record for paid tickets
+          ...(selectedTicket && Number(selectedTicket.price) > 0
+            ? {
+              payments: {
+                create: {
+                  amount: selectedTicket.price,
+                  currency: "INR",
+                  status: "PENDING",
+                },
+              },
+            }
+            : {}),
         },
+
         select: {
           id: true,
           fullName: true,
           email: true,
           status: true,
           createdAt: true,
+
+          payments: {
+            select: {
+              id: true,
+              amount: true,
+              currency: true,
+              status: true,
+            },
+          },
         },
       });
+
     });
 
     return NextResponse.json(

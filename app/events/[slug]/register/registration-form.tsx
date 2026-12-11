@@ -54,6 +54,7 @@ export default function RegistrationForm({
     }));
   }
 
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
@@ -90,6 +91,18 @@ export default function RegistrationForm({
         throw new Error(result.error || "Registration failed.");
       }
 
+      const registration = result.registration;
+      const payment = registration.payments?.[0];
+
+      // Paid ticket: redirect to the payment page.
+      if (payment) {
+        router.push(
+          `/events/${slug}/register/payment/${payment.id}`
+        );
+        return;
+      }
+
+      // Free ticket: show registration success.
       if (onSuccess) {
         onSuccess();
       } else {
@@ -103,6 +116,7 @@ export default function RegistrationForm({
       setLoading(false);
     }
   }
+
 
   return (
     <form
@@ -174,11 +188,10 @@ export default function RegistrationForm({
             availableTickets.map((ticket) => (
               <label
                 key={ticket.id}
-                className={`flex cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 ${
-                  ticketCategoryId === ticket.id
+                className={`flex cursor-pointer items-center justify-between gap-4 rounded-xl border p-4 ${ticketCategoryId === ticket.id
                     ? "border-[#FF5A36] bg-[#FFF5F1]"
                     : "border-gray-200"
-                }`}
+                  }`}
               >
                 <div className="flex items-start gap-3">
                   <input
