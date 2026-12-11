@@ -31,23 +31,24 @@ export async function GET(request: NextRequest) {
         ...(status !== "ALL" ? { status } : {}),
         ...(search
           ? {
-              OR: [
-                {
-                  fullName: {
-                    contains: search,
-                    mode: "insensitive",
-                  },
+            OR: [
+              {
+                fullName: {
+                  contains: search,
+                  mode: "insensitive",
                 },
-                {
-                  email: {
-                    contains: search,
-                    mode: "insensitive",
-                  },
+              },
+              {
+                email: {
+                  contains: search,
+                  mode: "insensitive",
                 },
-              ],
-            }
+              },
+            ],
+          }
           : {}),
       },
+
       include: {
         event: {
           select: {
@@ -70,7 +71,20 @@ export async function GET(request: NextRequest) {
             value: true,
           },
         },
+        payments: {
+          select: {
+            id: true,
+            amount: true,
+            currency: true,
+            status: true,
+            utrNumber: true,
+            submittedAt: true,
+            verifiedAt: true,
+            rejectionReason: true,
+          },
+        },
       },
+
       orderBy: {
         createdAt: "desc",
       },
