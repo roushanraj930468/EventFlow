@@ -18,7 +18,6 @@ const allowedTypes = [
 
 const upiRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$/;
 
-export const runtime = "nodejs";
 
 // POST: Upload QR and save UPI settings
 export async function POST(
@@ -112,10 +111,13 @@ export async function POST(
       });
 
     if (uploadError) {
-      console.error("QR upload error:", uploadError.message);
+      console.error("SUPABASE UPLOAD ERROR:", {
+        message: uploadError.message,
+        name: uploadError.name,
+      });
 
       return NextResponse.json(
-        { message: "Unable to upload QR image" },
+        { message: uploadError.message },
         { status: 500 }
       );
     }
@@ -162,8 +164,9 @@ export async function POST(
 }
 
 
+
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
@@ -204,7 +207,12 @@ export async function GET(
         .createSignedUrl(event.upiQrCode, 3600);
 
       if (error) {
-        throw error;
+        console.error("Supabase signed URL error:", error.message);
+
+        return NextResponse.json(
+          { message: "Unable to generate QR image URL" },
+          { status: 500 }
+        );
       }
 
       qrCodeUrl = data.signedUrl;
@@ -223,4 +231,5 @@ export async function GET(
     );
   }
 }
+
 

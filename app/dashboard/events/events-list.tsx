@@ -14,6 +14,7 @@ import {
     Loader2,
     MapPin,
     Plus,
+    QrCode,
     Search,
     Sparkles,
     Ticket,
@@ -516,6 +517,17 @@ export default function EventsList() {
                                                             <Ticket size={16} />
                                                         </Link>
 
+                                                        {/* Payment Settings */}
+                                                        <Link
+                                                            href={`/dashboard/events/${event.id}/payment-settings`}
+                                                            title="Payment Settings"
+                                                            aria-label={`Payment settings for ${event.title}`}
+                                                            className="rounded-lg p-2 text-gray-500 hover:bg-[#DAF7EC] hover:text-black"
+                                                        >
+                                                            <QrCode size={16} />
+                                                        </Link>
+
+
                                                         {/* Delete Event */}
                                                         <button
                                                             type="button"
@@ -616,6 +628,14 @@ export default function EventsList() {
                                             </Link>
 
                                             <div className="flex gap-2">
+                                                <Link
+                                                    href={`/dashboard/events/${event.id}/payment-settings`}
+                                                    title="Payment Settings"
+                                                    aria-label={`Payment settings for ${event.title}`}
+                                                    className="rounded-lg p-2 text-gray-500 hover:bg-[#DAF7EC] hover:text-black"
+                                                >
+                                                    <QrCode size={16} />
+                                                </Link>
                                                 <button
                                                     type="button"
                                                     onClick={() => setEditingEvent(event)}
